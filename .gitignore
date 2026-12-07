@@ -42,3 +42,11 @@ __pycache__/
 # Windows
 Thumbs.db
 Desktop.ini
+
+# Local build and test files
+build-*/
+/mpi_test.cpp
+/images/input_4k
+
+# Shared MPI reference output
+!outputs/mpi_4k_output.png
