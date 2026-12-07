@@ -1,0 +1,6 @@
+implementation,workers,schedule,repetition,input,width,height,grayscale_ms,sobel_ms,threshold_ms,total_ms,white_pixels
+serial,1,serial,1,"outputs\serial_test_4k.png",3840,2160,33.8551,98.5755,5.0638,137.4945,123132
+serial,1,serial,2,"outputs\serial_test_4k.png",3840,2160,34.1357,91.1763,3.7467,129.059,123132
+serial,1,serial,3,"outputs\serial_test_4k.png",3840,2160,37.3849,96.2606,4.0479,137.6935,123132
+serial,1,serial,4,"outputs\serial_test_4k.png",3840,2160,35.3824,97.8996,4.5186,137.8009,123132
+serial,1,serial,5,"outputs\serial_test_4k.png",3840,2160,39.2726,93.4168,6.149,138.8384,123132
