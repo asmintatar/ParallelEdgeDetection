@@ -294,5 +294,91 @@ Her ekip üyesi kendi geliştirdiği bölümün
 
 teknik açıklamasından ve testlerinden sorumludur.
 
+## 11. Serial Geliştirme Durumu — Zemzem
 
+Güncelleme tarihi: 07.12.2026
+
+Çalışma branch'i: `feature/serial`
+
+### 11.1. Tamamlanan Çalışmalar
+
+- Grayscale algoritması C++ döngüleriyle gerçekleştirildi.
+- 3x3 Sobel Convolution algoritması gerçekleştirildi.
+- Thresholding işlemi eşik değeri 100 olacak şekilde uygulandı.
+- Görüntü sınır pikselleri sıfırlandı.
+- Beyaz kenar piksel sayısı hesaplandı.
+- JPEG ve PNG görüntü okuma desteği sağlandı.
+- PNG çıktı oluşturma işlemi gerçekleştirildi.
+- Ortak görüntü okuma ve kaydetme fonksiyonları hazırlandı.
+- 3840x2160 çözünürlükte test görüntüsü oluşturuldu.
+- Her pipeline aşaması için ayrı süre ölçümü gerçekleştirildi.
+- Beş tekrarlı seri performans deneyi yapıldı.
+- CSV formatında performans kayıtları oluşturuldu.
+- Seri referans görüntüsü oluşturuldu.
+- Piksel bazlı karşılaştırma ve performans grafik araçları hazırlandı.
+- Seri uygulamanın teknik açıklamaları `docs/serial_analysis.md` dosyasına eklendi.
+
+### 11.2. Doğrulama Sonuçları
+
+- C++ derleme: Başarılı.
+- Seri fonksiyonel testler: Başarılı.
+- JPEG/PNG okuma ve yazma testleri: Başarılı.
+- Python analiz testleri: 6/6 başarılı.
+- Görüntü çözünürlüğü: 3840x2160.
+- Toplam piksel sayısı: 8.294.400.
+- Beyaz kenar piksel sayısı: 123.132.
+- Bağımsız referans hesaplamasıyla farklı piksel sayısı: 0.
+
+### 11.3. Serial Ön Performans Sonuçları
+
+Beş tekrar sonucunda elde edilen ortalama süreler:
+
+| Aşama | Ortalama süre (ms) |
+|---|---:|
+| Preprocess — Grayscale | 36.006 |
+| Process — Sobel | 95.466 |
+| Postprocess — Threshold | 4.705 |
+| Total Pipeline | 136.177 |
+
+Sobel aşaması toplam pipeline süresinin yaklaşık %70,1'ini oluşturmaktadır.
+
+Bu ölçümler seri ön deney sonuçlarıdır. Nihai Serial, OpenMP ve MPI performans deneyleri aynı bilgisayarda, aynı giriş görüntüsüyle ve aynı optimizasyon seviyesiyle yeniden gerçekleştirilecektir.
+
+### 11.4. Ekip Tarafından Kullanılacak Dosyalar
+
+- `outputs/serial_test_4k.png`: Ortak test görüntüsü.
+- `outputs/serial_output.png`: Seri referans sonuç görüntüsü.
+- `outputs/serial_timings.csv`: Ham seri performans ölçümleri.
+- `common/image_utils.h`: Ortak görüntü yardımcı fonksiyonlarının tanımları.
+- `common/image_utils.cpp`: Ortak görüntü yardımcı fonksiyonlarının uygulaması.
+- `analysis/compare_outputs.py`: Piksel bazlı çıktı karşılaştırma aracı.
+- `analysis/plot_results.py`: Performans grafikleri oluşturma aracı.
+- `analysis/create_test_image.py`: Test görüntüsü oluşturma aracı.
+- `docs/serial_analysis.md`: Seri uygulama ve deney açıklamaları.
+
+### 11.5. Entegrasyon Notları
+
+OpenMP ve MPI geliştiricileri ortak test görüntüsünü ve teknik şartnamede belirtilen algoritma parametrelerini kullanmalıdır.
+
+Paralel sürümlerin referans görüntüyle piksel bazında eşleşmesi ve aynı beyaz piksel sayısını üretmesi beklenmektedir.
+
+CMake yapılandırmasına bağımsız seri derlemeyi destekleyen BUILD_OPENMP ve BUILD_MPI seçenekleri eklenmiştir. Her iki seçenek varsayılan olarak ON durumundadır. Değişiklikler entegrasyon öncesinde Asmin tarafından değerlendirilmelidir.
+
+Seri geliştirme ortamında MSYS2 UCRT64 GCC 16.2.0 kullanılmıştır. Teknik şartnamede belirtilen MinGW64 profiliyle uyumluluk ekip tarafından netleştirilecektir.
+
+## 12. Entegrasyon Sonrasında Tamamlanacak Çalışmalar
+
+- [ ] OpenMP referans çıktı doğrulaması.
+- [ ] MPI referans çıktı doğrulaması.
+- [ ] MPI Halo Exchange sınır kontrolleri.
+- [ ] Aynı bilgisayarda ortak performans deneyleri.
+- [ ] OpenMP schedule karşılaştırmaları.
+- [ ] MPI iletişim maliyeti analizi.
+- [ ] Speedup ve efficiency hesaplamaları.
+- [ ] Serial, OpenMP ve MPI karşılaştırma grafikleri.
+- [ ] Nihai proje raporunun hazırlanması.
+- [ ] Proje sunumu ve demo hazırlığı.
+- [ ] Pull Request ve entegrasyon kontrolleri.
+
+Bu görevler ilgili paralel sürümler tamamlandıktan sonra gerçekleştirilecektir.
 

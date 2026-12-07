@@ -28,7 +28,12 @@ cmake_install.cmake
 *.sqlite
 
 # Generated outputs
-outputs/
+outputs/*
+
+# Shared serial reference files
+!outputs/serial_test_4k.png
+!outputs/serial_output.png
+!outputs/serial_timings.csv
 
 # Python
 __pycache__/
