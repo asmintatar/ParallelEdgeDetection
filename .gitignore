@@ -28,7 +28,12 @@ cmake_install.cmake
 *.sqlite
 
 # Generated outputs
-outputs/
+outputs/*
+
+# Shared serial reference files
+!outputs/serial_test_4k.png
+!outputs/serial_output.png
+!outputs/serial_timings.csv
 
 # Python
 __pycache__/
@@ -37,3 +42,11 @@ __pycache__/
 # Windows
 Thumbs.db
 Desktop.ini
+
+# Local build and test files
+build-*/
+/mpi_test.cpp
+/images/input_4k
+
+# Shared MPI reference output
+!outputs/mpi_4k_output.png
