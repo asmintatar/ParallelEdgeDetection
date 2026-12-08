@@ -36,7 +36,10 @@ target_link_libraries(serial PRIVATE
 
 if(BUILD_OPENMP)
     # --- OPENMP: Nursen ---
-    add_executable(openmp openmp/main.cpp)
+    add_executable(openmp
+        openmp/main.cpp
+        common/image_utils.cpp
+    )
 
     target_include_directories(openmp PRIVATE ${OpenCV_INCLUDE_DIRS})
 
